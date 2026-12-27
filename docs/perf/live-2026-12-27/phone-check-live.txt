@@ -1,0 +1,31 @@
+speed-budget.json: {"performance_score_min":90,"size_grid_shift_px_max":0,"size_button_min_px":46}
+PASS  3G load: grid position recorded  — load took 1554ms
+PASS  3G load: size grid moved 0px (one position for the whole load, incl. reviews)  — 16,481,343x532
+PASS  Budget: size grid movement 0px <= size_grid_shift_px_max 0px
+PASS  3G load: grid is 343 x 532 at x=16  — 16,481,343x532
+PASS  3G load: Add to Bag never moved  — 16,605,343x52
+PASS  3G load: CLS under 0.05  — CLS = 0.0000, shifts: []
+PASS  Sold-out radios disabled (from JSON)  — HV7521-001-045, HV7521-001-060, HV7521-001-090, HV7521-001-100, HV7521-001-115, HV7521-001-140, HV7521-001-150, HV7521-001-155, HV7521-001-160
+PASS  Add to Bag without size shows "Select a size"  — Select a size
+PASS  Low-stock M 4 selectable
+PASS  "Only a few left" shown below image  — Only a few left
+PASS  Selecting does not change button size or position  — {"x":133,"y":367,"width":109,"height":52} vs {"x":133,"y":367,"width":109,"height":52}
+PASS  Sold-out tap keeps current selection
+PASS  Sold-out tap shows "M 10 / W 11.5 is unavailable"  — M 10 / W 11.5 is unavailable
+PASS  Sold-out button same size as others (109 x 52)  — 109 x 52
+PASS  Sold-out look: #F5F5F5 fill, #6B6B6B text, diagonal line  — {"bg":"rgb(245, 245, 245)","color":"rgb(107, 107, 107)","img":"linear-gradient(to right bottom, rgba(0,"}
+PASS  Low-stock line empty for in-stock size but still 20px  — height 20
+PASS  Add to Bag with size confirms  — M 8 / W 9.5 added to bag (prototype)
+PASS  375px: every tap target at least 46 x 46  — smallest 109 x 52; Add to Bag 343 x 52
+PASS  Budget: smallest size-button side 52px >= size_button_min_px 46px (26 buttons)
+PASS  Size tapped before JavaScript loads is selected and kept  — before JS: true, after: true
+PASS  …and the low-stock note picks it up after load (M 8.5 is low stock)  — Only a few left
+PASS  320px: no sideways scrolling  — scrollWidth 320, viewport 320
+PASS  320px: still 3 columns, buttons shrink in width only  — button 90.7 x 52
+PASS  320px: Add to Bag at least 46px  — 288px wide
+PASS  320px: main-photo box scales down to 320 x 239.8 (375/281)  — 239.78px tall
+PASS  Reviews blocked: shows unavailable note
+PASS  Reviews blocked: grid still never moved  — 16,481,343x532
+PASS  Image blocked: grid at the same place  — 16,481,343x532
+PASS  Image blocked: fallback shown inside the same 281px box  — 281px, "Photo unavailable"
+29/29 checks passed
