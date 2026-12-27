@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pegasus 43 phone product page (prototype)
 
-## Getting Started
+A phone-first (375px) product page for the Pegasus 43, built so the size grid and the Add to Bag button never move while the page loads, even on a slow 3G connection.
 
-First, run the development server:
+> Design prototype. Not a real store, not affiliated with or endorsed by Nike. The shoe image is a simple illustration, and the reviews and product copy are placeholders. Add to Bag doesn't place an order.
+
+## What the page does
+
+- **Everything important comes in the first HTML.** The server renders the name, the price, all 26 sizes in `display_order`, and the Add to Bag button.
+- **Every block reserves its space up front.** The image is 375 × 281px, the low-stock line 20px, the size message line 20px, the size grid 532px and the tech copy 184px. Reviews load last, at the bottom, and are the only part that can grow.
+- **Size buttons are 109 × 52px**, in 3 columns with 8px gaps. At 320px they shrink in width only (to about 91px), and the page never scrolls sideways.
+- **Sold-out sizes come from the JSON** (`stock_status: "sold_out"`). They keep their slot, are drawn grey with a diagonal line, and can't be selected. Tapping one shows "[size] is unavailable" and keeps the current selection.
+- **Low-stock sizes** (`stock_status: "low_stock"`) work like any other size. Selecting one shows "Only a few left" in a reserved line below the image.
+- **Sizes work before JavaScript loads.** The grid is a native radio group, so a size tapped early is kept once the page becomes interactive.
+- **Add to Bag stays fixed** to the bottom of the screen, with 80px of page padding below the content.
+
+## Run it on your computer
+
+Needs Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To open it on your phone, connect the phone to the same Wi-Fi and visit the "Network" address that `npm run dev` prints.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it checks |
+| --- | --- |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build and type check |
+| `npm run test:phone` | Needs the app running first (`npm run build && npm start`). It loads the page on throttled 3G at 375px, checks that the size grid moves 0px and CLS stays under 0.05, then checks the sold-out, low-stock, pre-JavaScript tap and 320px rules. Screenshots go to `test-results/`. |
+| `npm run lighthouse` | Lighthouse CI at 375px: fails if CLS ≥ 0.05, LCP > 2.5s, performance < 90 or accessibility < 95 |
 
-## Learn More
+`npm run test:phone` uses Playwright's Chromium (`npx playwright install chromium` once), or your installed Chrome with `PW_CHANNEL=chrome npm run test:phone`. To check another address, pass it: `npm run test:phone -- https://your-preview-url`.
 
-To learn more about Next.js, take a look at the following resources:
+GitHub Actions (`.github/workflows/checks.yml`) runs lint, build, Lighthouse CI and the phone check on every pull request and every push to `main`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `Pegasus 43 size and stock list.json`: the stock list, the single source for sizes and stock states
+- `lib/stock.ts`: reads and sorts the stock list and pulls out the product fields
+- `app/page.tsx`: page layout and the fixed-height blocks
+- `app/components/PurchasePanel.tsx`: low-stock line, size grid, message line and the Add to Bag bar
+- `app/components/Reviews.tsx`: reviews, loaded when the shopper scrolls near them
+- `public/reviews.json`: placeholder reviews

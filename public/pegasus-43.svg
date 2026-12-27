@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 281" width="375" height="281" role="img" aria-label="Running shoe illustration">
+  <ellipse cx="190" cy="236" rx="160" ry="8" fill="#000" opacity="0.08"/>
+  <path d="M38 212c0 12 10 20 24 20h256c16 0 26-8 26-20v-6H38z" fill="#1f1f1f"/>
+  <path d="M40 206c0-16 12-24 30-24h180c36 0 68 4 92 14l2 10z" fill="#f4f4f4" stroke="#1f1f1f" stroke-width="2"/>
+  <path d="M60 197c80-5 180-5 270 3" fill="none" stroke="#d4f000" stroke-width="4" stroke-linecap="round"/>
+  <path d="M58 184c-4-34 4-66 26-80 16-10 34-6 46 6 20 20 38 20 60 18 34-4 72 12 106 30 22 12 38 24 44 36l-90-10H70z" fill="#1a1a1a"/>
+  <path d="M84 104c12-8 32-4 44 8l-6 6c-10-8-24-10-34-6z" fill="#3a3a3a"/>
+  <path d="M118 110c10-18 32-16 40 6l-8 10c-6-8-16-12-26-10z" fill="#2c2c2c"/>
+  <g stroke="#f4f4f4" stroke-width="3" stroke-linecap="round">
+    <path d="M152 124l10 10"/><path d="M170 126l8 11"/><path d="M188 126l6 12"/><path d="M206 128l4 12"/>
+  </g>
+  <path d="M64 176c40-6 100-10 160-8" fill="none" stroke="#d4f000" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+</svg>

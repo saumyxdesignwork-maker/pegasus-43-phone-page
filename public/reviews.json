@@ -1,0 +1,5 @@
+[
+  {"id": "r1", "reviewer": "Sample reviewer A", "rating": 5, "title": "Sample: true to size", "body": "Placeholder review text for the prototype. Shows how a longer review wraps at 375px without pushing anything above it.", "size_bought": "M 9 / W 10.5"},
+  {"id": "r2", "reviewer": "Sample reviewer B", "rating": 4, "title": "Sample: comfortable on long runs", "body": "Placeholder review text. Reviews load only when the shopper scrolls near them, so they never slow down the size grid.", "size_bought": "M 11 / W 12.5"},
+  {"id": "r3", "reviewer": "Sample reviewer C", "rating": 4, "title": "Sample: size guide was helpful", "body": "Placeholder review text. This area is the only part of the page that may grow as content arrives.", "size_bought": "M 7.5 / W 9"}
+]

@@ -1,0 +1,36 @@
+name: Phone checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      # Lighthouse CI: fails the check if CLS >= 0.05, LCP > 2.5s,
+      # performance < 90 or accessibility < 95 at 375px.
+      - run: npm run lighthouse
+
+      # Grid moves 0px on 3G, sold-out and low-stock rules, 320px layout.
+      - run: npx playwright install --with-deps chromium
+      - name: Phone check
+        run: |
+          npm run start -- -p 3000 &
+          npx wait-on@8 http://localhost:3000 --timeout 60000
+          npm run test:phone
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-screenshots
+          path: test-results
