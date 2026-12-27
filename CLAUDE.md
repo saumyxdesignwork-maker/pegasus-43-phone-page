@@ -14,6 +14,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 CI (`.github/workflows/checks.yml`) runs lint, build, Lighthouse CI and the phone check on every PR and every push to `main`.
 
+`tests/phone-check.mjs` hardcodes expected values: the four sold-out SKUs and the grid's page position `16,481,343x532`. If you change the stock JSON or any block height above the grid, update those expectations too. Two more test details: Playwright refuses to tap a label whose radio is disabled, so sold-out taps use `{ force: true }`. A size under the fixed Add to Bag bar must be scrolled to the center before tapping, or the tap lands on the bar.
+
+## Deployment
+
+The Vercel project `pegasus-43-phone-page` is connected to the GitHub repo `saumyxdesignwork-maker/pegasus-43-phone-page`. A push to `main` deploys to https://pegasus-43-phone-page.vercel.app, which is public. Per-deployment and PR preview URLs sit behind Vercel Authentication, so they redirect to a login page.
+
+`next.config.ts` enables `cacheComponents`. It also pins `turbopack.root`, because a stray `package-lock.json` in the home folder otherwise confuses root detection.
+
 ## Architecture
 
 The page is a single static route (`app/page.tsx`) built from `Pegasus 43 size and stock list.json`. The filename has spaces, so quote it in shell commands. `lib/stock.ts` imports the file at build time, sorts it by `display_order` and pulls out the product-level fields, which repeat on every row. Stock changes need a rebuild.
@@ -27,5 +35,9 @@ The core rule is that nothing above the reviews may move while loading or on int
 - The Add to Bag bar is `position: fixed`. `main` has 80px bottom padding, and size labels have `scroll-mb-[88px]` so focused sizes clear the bar. Don't use `scroll-padding` on `html`: it broke the fixed bar under mobile emulation.
 - `Reviews` fetches `public/reviews.json` when it comes within 400px of the viewport. It is the last block and the only one allowed to grow.
 - Fonts are the system stack, so there's no web font to swap in and cause a shift.
+
+## Requirements source
+
+`docs/prompt-notes.md` holds the original planning and build prompts and the answers to the plan's open questions. The "PHONE RULES" in the build prompt are the acceptance criteria. Check changes against them, and treat them as the authority if they conflict with anything here.
 
 The page is labeled as a prototype (header badge, placeholder copy, sample reviews, illustrated shoe). Keep it from passing as a real Nike store page.
