@@ -23,7 +23,7 @@ export default function ProductPage() {
       <section className="h-[76px] px-4 pt-3">
         <div className="flex h-7 items-baseline justify-between gap-3">
           <h1 className="truncate text-xl leading-7 font-semibold">{product.name}</h1>
-          <p className="shrink-0 text-xl leading-7 font-semibold">
+          <p data-testid="price" className="shrink-0 text-xl leading-7 font-semibold">
             {formatPrice(product.price)}
           </p>
         </div>

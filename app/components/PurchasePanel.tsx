@@ -137,6 +137,7 @@ function SizeButton({
   return (
     <label
       htmlFor={id}
+      data-testid={soldOut ? "size-button-sold-out" : "size-button"}
       // scroll-mb keeps a focused size clear of the fixed Add to Bag bar.
       className={`relative block h-[52px] min-w-[46px] scroll-mb-[88px] select-none ${soldOut ? "cursor-not-allowed" : "cursor-pointer"}`}
       onClick={soldOut ? () => onSoldOutTap(size) : undefined}
