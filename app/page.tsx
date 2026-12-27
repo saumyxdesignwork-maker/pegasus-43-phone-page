@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MainPhotoImage from "./components/MainPhotoImage";
 import PurchasePanel from "./components/PurchasePanel";
 import Reviews from "./components/Reviews";
 import { formatLaunchDate, formatPrice, product, sizes } from "@/lib/stock";
@@ -32,18 +32,16 @@ export default function ProductPage() {
         </p>
       </section>
 
-      {/* Image: 375 x 281px box reserved before the image arrives. */}
-      <div className="relative h-[281px] w-full bg-[#F5F5F5]">
-        <Image
+      {/* Main photo box: full width at 375/281, so 375 x 281px on a 375px
+          phone and smaller at 320px. Its size and grey placeholder are in the
+          server HTML and CSS, so the space is held before the photo loads. */}
+      <div
+        data-testid="main-photo"
+        className="relative aspect-[375/281] w-full overflow-hidden bg-[#F5F5F5]"
+      >
+        <MainPhotoImage
           src="/pegasus-43.svg"
-          data-testid="main-photo"
           alt={`${product.name} in ${product.colorway}, side view illustration`}
-          fill
-          sizes="375px"
-          loading="eager"
-          fetchPriority="high"
-          unoptimized
-          className="object-contain"
         />
       </div>
 

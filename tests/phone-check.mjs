@@ -208,6 +208,8 @@ async function newPage(browser, width, throttle) {
     check("320px: no sideways scrolling", m.scrollW <= m.clientW, `scrollWidth ${m.scrollW}, viewport ${m.clientW}`);
     check("320px: still 3 columns, buttons shrink in width only", m.firstRowSame && m.h === 52 && m.w >= 46, `button ${m.w} x ${m.h}`);
     check("320px: Add to Bag at least 46px", m.btn >= 46, `${m.btn}px wide`);
+    const photoH = await page.locator('[data-testid="main-photo"]').evaluate((el) => el.getBoundingClientRect().height);
+    check("320px: main-photo box scales down to 320 x 239.8 (375/281)", Math.abs(photoH - (320 * 281) / 375) < 0.5, `${photoH.toFixed(2)}px tall`);
     await page.screenshot({ path: `${out}/320-first-screen.png` });
     await ctx.close();
   }
@@ -231,8 +233,14 @@ async function newPage(browser, width, throttle) {
     const { ctx, page } = await newPage(browser, 375, false);
     await page.route("**/pegasus-43.svg", (r) => r.abort());
     await page.goto(url, { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
     const grid = await page.evaluate(() => [...window.__gridPositions]);
+    const photo = await page.locator('[data-testid="main-photo"]').evaluate((el) => ({
+      h: el.getBoundingClientRect().height,
+      text: el.innerText.trim(),
+    }));
     check("Image blocked: grid at the same place", grid.length === 1 && grid[0] === "16,481,343x532", grid.join(" | "));
+    check("Image blocked: fallback shown inside the same 281px box", photo.text === "Photo unavailable" && photo.h === 281, `${photo.h}px, "${photo.text}"`);
     await ctx.close();
   }
 

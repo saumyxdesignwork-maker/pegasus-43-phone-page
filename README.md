@@ -7,7 +7,7 @@ A phone-first (375px) product page for the Pegasus 43, built so the size grid an
 ## What the page does
 
 - **Everything important comes in the first HTML.** The server renders the name, the price, all 26 sizes in `display_order`, and the Add to Bag button.
-- **Every block reserves its space up front.** The image is 375 × 281px, the low-stock line 20px, the size message line 20px, the size grid 532px and the tech copy 184px. Reviews load last, at the bottom, and are the only part that can grow.
+- **Every block reserves its space up front.** The main photo box is full width at a 375/281 aspect ratio (375 × 281px on a 375px phone, smaller at 320px) with a grey placeholder and a fallback if the photo fails. The low-stock line is 20px, the size message line 20px, the size grid 532px and the tech copy 184px. Reviews load last, at the bottom, and are the only part that can grow.
 - **Size buttons are 109 × 52px**, in 3 columns with 8px gaps. At 320px they shrink in width only (to about 91px), and the page never scrolls sideways.
 - **Sold-out sizes come from the JSON** (`stock_status: "sold_out"`). They keep their slot, are drawn grey with a diagonal line, and can't be selected. Tapping one shows "[size] is unavailable" and keeps the current selection.
 - **Low-stock sizes** (`stock_status: "low_stock"`) work like any other size. Selecting one shows "Only a few left" in a reserved line below the image.
