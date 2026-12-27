@@ -1,0 +1,38 @@
+[
+  {
+    "run": 1,
+    "url": "https://pegasus-43-phone-page.vercel.app/",
+    "fetch": "2026-12-27T13:55:02.717Z",
+    "perf": 100,
+    "a11y": 100,
+    "cls": 0,
+    "lcp": 1152,
+    "settings": "mobile 375x812@3 simulate rtt150 1638.4kbps cpu4x",
+    "runtimeErr": "none",
+    "warnings": 0
+  },
+  {
+    "run": 2,
+    "url": "https://pegasus-43-phone-page.vercel.app/",
+    "fetch": "2026-12-27T13:55:14.664Z",
+    "perf": 100,
+    "a11y": 100,
+    "cls": 0,
+    "lcp": 906,
+    "settings": "mobile 375x812@3 simulate rtt150 1638.4kbps cpu4x",
+    "runtimeErr": "none",
+    "warnings": 0
+  },
+  {
+    "run": 3,
+    "url": "https://pegasus-43-phone-page.vercel.app/",
+    "fetch": "2026-12-27T13:55:22.222Z",
+    "perf": 100,
+    "a11y": 100,
+    "cls": 0,
+    "lcp": 926,
+    "settings": "mobile 375x812@3 simulate rtt150 1638.4kbps cpu4x",
+    "runtimeErr": "none",
+    "warnings": 0
+  }
+]

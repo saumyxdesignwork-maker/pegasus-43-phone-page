@@ -1,0 +1,10 @@
+counts: {"sizeButton":17,"soldOut":9}
+grid order = display_order, all 26 in place: true
+sold-out from JSON stock_status: true
+screen reader (M 9): - radio "M 9 W 10.5 , unavailable" [disabled] - text: M 9 W 10.5 , unavailable | disabled: true
+no press effect: true | rgb(245, 245, 245) rgb(107, 107, 107) rgb(229, 229, 229) none none
+message: "M 9 / W 10.5 is unavailable"
+M 8.5 still selected: true | M 9 selected: false
+nothing moved (all 26 buttons + grid): true
+M 9 (sold out): {"bg":"rgb(245, 245, 245)","text":"rgb(107, 107, 107)","border":"rgb(229, 229, 229)","line":true}
+M 9.5 (available): {"bg":"rgb(255, 255, 255)","text":"rgb(17, 17, 17)","border":"rgb(202, 202, 203)","line":false}
