@@ -156,3 +156,16 @@ The trace prompt from section 4, with the budget comparison line added. Use this
 > 7. Compare the results to speed-budget.json at the repo root and give PASS or FAIL for each of its three keys: performance_score_min (from a Lighthouse run with the same settings), size_grid_shift_px_max and size_button_min_px (the smaller side of every [data-testid="size-button"] and [data-testid="size-button-sold-out"]).
 >
 > Save the trace file and a screenshot of the loaded page, and tell me where they are
+
+## 8. 8 December stock and live Lighthouse prompt
+
+Summary of the request. The full prompt asked for these steps:
+
+- Replace the contents of "Pegasus 43 size and stock list.json" with the 8 December 2026 stock snapshot and keep the file name.
+- Nine sizes are now sold out: M 4.5 / W 6, M 6 / W 7.5, M 9 / W 10.5, M 10 / W 11.5, M 11.5 / W 13, M 14 / W 15.5, M 15 / W 16.5, M 15.5 / W 17 and M 16 / W 17.5. Use this list to check the result; the page must read sold-out status from stock_status, not from a typed-in list.
+- Sold-out sizes keep the same size and place in the grid, never hidden or moved to the end. They have a light grey fill, grey text that's still easy to read, and a thin diagonal line, and look clearly different from the available size next to them.
+- They can't be selected and show no press effect. Tapping one shows "M 9 / W 10.5 is unavailable" (with that size's name) in the message line, the size already picked stays picked, nothing moves, and screen readers announce them as unavailable.
+- Update the tests to expect these nine sold-out sizes, and use M 8.5 instead of M 9 for the "tap before JavaScript loads" test. Change only what the new stock requires. Confirm 17 size-button and 9 size-button-sold-out.
+- Before deploying, run lint, build, npm run lighthouse and npm run test:phone; if anything fails, stop, and don't loosen speed-budget.json, lighthouserc.mjs or any test. Ship through a pull request, wait for its checks, and ask before merging.
+- After the merge, confirm the Vercel production deployment serves the latest commit on main, run Lighthouse 3 times on the live page with the lighthouserc.mjs settings, run the phone check on the live link, and report the scores against the budget.
+- Put the live vercel.app URL on the README's first line, and commit the Lighthouse reports, a screenshot and notes.

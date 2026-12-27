@@ -120,7 +120,7 @@ async function newPage(browser, width, throttle) {
 
     // Sold-out sizes come from the JSON.
     const disabled = await page.$$eval('input[name="size"]:disabled', (els) => els.map((e) => e.value));
-    check("Sold-out radios disabled (from JSON)", JSON.stringify(disabled) === JSON.stringify(["HV7521-001-035", "HV7521-001-100", "HV7521-001-155", "HV7521-001-160"]), disabled.join(", "));
+    check("Sold-out radios disabled (from JSON)", JSON.stringify(disabled) === JSON.stringify(["HV7521-001-045", "HV7521-001-060", "HV7521-001-090", "HV7521-001-100", "HV7521-001-115", "HV7521-001-140", "HV7521-001-150", "HV7521-001-155", "HV7521-001-160"]), disabled.join(", "));
 
     // Add to Bag with no size.
     await page.locator('button[type="submit"]').tap();
@@ -186,18 +186,18 @@ async function newPage(browser, width, throttle) {
     const gate = new Promise((r) => (release = r));
     await page.route("**/*.js", async (route) => { await gate; route.continue(); });
     await page.goto(url, { waitUntil: "commit" });
-    await page.waitForSelector('label[for="size-HV7521-001-090"]');
+    await page.waitForSelector('label[for="size-HV7521-001-085"]');
     const hydratedEarly = await page.evaluate(() => Object.keys(document.querySelector("form")).some((k) => k.startsWith("__react")));
     console.log("      React running at tap time:", hydratedEarly);
-    await page.locator('label[for="size-HV7521-001-090"]').tap();
-    const before = await page.locator("#size-HV7521-001-090").isChecked();
+    await page.locator('label[for="size-HV7521-001-085"]').tap();
+    const before = await page.locator("#size-HV7521-001-085").isChecked();
     release();
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(300);
-    const after = await page.locator("#size-HV7521-001-090").isChecked();
+    const after = await page.locator("#size-HV7521-001-085").isChecked();
     const low = await page.locator("form > p").first().innerText();
     check("Size tapped before JavaScript loads is selected and kept", before && after, `before JS: ${before}, after: ${after}`);
-    check("…and the low-stock note picks it up after load (M 9 is low stock)", low === "Only a few left", low);
+    check("…and the low-stock note picks it up after load (M 8.5 is low stock)", low === "Only a few left", low);
     await ctx.close();
   }
 
