@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 CI (`.github/workflows/checks.yml`) runs lint, build, Lighthouse CI and the phone check on every PR and every push to `main`.
 
-`tests/phone-check.mjs` hardcodes expected values: the four sold-out SKUs and the grid's page position `16,481,343x532`. If you change the stock JSON or any block height above the grid, update those expectations too. Two more test details: Playwright refuses to tap a label whose radio is disabled, so sold-out taps use `{ force: true }`. A size under the fixed Add to Bag bar must be scrolled to the center before tapping, or the tap lands on the bar.
+`tests/phone-check.mjs` hardcodes expected values: the nine sold-out SKUs (8 December stock) and the grid's page position `16,481,343x532`. If you change the stock JSON or any block height above the grid, update those expectations too. Two more test details: Playwright refuses to tap a label whose radio is disabled, so sold-out taps use `{ force: true }`. A size under the fixed Add to Bag bar must be scrolled to the center before tapping, or the tap lands on the bar.
 
 `speed-budget.json` holds the pass/fail limits: `performance_score_min`, `size_grid_shift_px_max` and `size_button_min_px`. `lighthouserc.mjs`, `tests/phone-check.mjs` and `tests/perf/trace.mjs` read it. Keep exactly these three keys: the Web Platform Slow 4G mobile check profile fails the file on missing or extra keys, or on values looser than 90 / 0 / 44. `lighthouserc.mjs` uses that profile's settings: 375 × 812 at 3x, simulated Slow 4G, 4x CPU.
 

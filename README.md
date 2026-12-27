@@ -1,3 +1,5 @@
+Live: https://pegasus-43-phone-page.vercel.app
+
 # Pegasus 43 phone product page (prototype)
 
 A phone-first (375px) product page for the Pegasus 43, built so the size grid and the Add to Bag button never move while the page loads, even on a slow 3G connection.
