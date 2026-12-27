@@ -8,6 +8,8 @@ import fs from "node:fs";
 import { chromium } from "playwright";
 const url = process.argv[2] || "http://localhost:3000";
 const out = process.argv[3] || "test-results";
+const budget = JSON.parse(fs.readFileSync(new URL("../speed-budget.json", import.meta.url), "utf8"));
+console.log(`speed-budget.json: ${JSON.stringify(budget)}`);
 fs.mkdirSync(out, { recursive: true });
 
 const results = [];
@@ -96,6 +98,9 @@ async function newPage(browser, width, throttle) {
     });
     check("3G load: grid position recorded", before.length >= 1, `load took ${loadMs}ms`);
     check("3G load: size grid moved 0px (one position for the whole load, incl. reviews)", after.grid.length === 1, after.grid.join(" | "));
+    const tops = after.grid.map((g) => Number(g.split(",")[1]));
+    const shiftPx = Math.max(...tops) - Math.min(...tops);
+    check(`Budget: size grid movement ${shiftPx}px <= size_grid_shift_px_max ${budget.size_grid_shift_px_max}px`, shiftPx <= budget.size_grid_shift_px_max);
     check("3G load: grid is 343 x 532 at x=16", after.grid[0]?.startsWith("16,") && after.grid[0]?.endsWith("343x532"), after.grid[0]);
     check("3G load: Add to Bag never moved", after.bar.length === 1, after.bar.join(" | "));
     check("3G load: CLS under 0.05", after.cls < 0.05, `CLS = ${after.cls.toFixed(4)}, shifts: ${JSON.stringify(after.shifts)}`);
@@ -164,6 +169,13 @@ async function newPage(browser, width, throttle) {
       els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
     const minW = Math.min(...targets.map((t) => t[0])), minH = Math.min(...targets.map((t) => t[1]));
     check("375px: every tap target at least 46 x 46", minW >= 46 && minH >= 46, `smallest ${minW} x ${minH}; Add to Bag ${targets.at(-1).join(" x ")}`);
+    const sizeButtons = await page.$$eval('[data-testid="size-button"], [data-testid="size-button-sold-out"]', (els) =>
+      els.map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+    const minSide = Math.min(...sizeButtons);
+    check(
+      `Budget: smallest size-button side ${minSide}px >= size_button_min_px ${budget.size_button_min_px}px (${sizeButtons.length} buttons)`,
+      sizeButtons.length === 26 && minSide >= budget.size_button_min_px,
+    );
     await ctx.close();
   }
 

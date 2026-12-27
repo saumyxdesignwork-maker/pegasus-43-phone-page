@@ -1,0 +1,21 @@
+{
+  "budget": {
+    "performance_score_min": 90,
+    "size_grid_shift_px_max": 0,
+    "size_button_min_px": 46
+  },
+  "results": [
+    {
+      "key": "size_grid_shift_px_max",
+      "limit": "<= 0px",
+      "value": "0px",
+      "pass": true
+    },
+    {
+      "key": "size_button_min_px",
+      "limit": ">= 46px",
+      "value": "52px (26 buttons)",
+      "pass": true
+    }
+  ]
+}

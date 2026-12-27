@@ -119,3 +119,40 @@ Used to record the Slow 4G trace. Results are in [trace-findings.md](trace-findi
 > - In app/components/PurchasePanel.tsx, add a data-testid to each size's <label>: "size-button-sold-out" when stock_status is "sold_out", otherwise "size-button".
 >
 > Don't change any styles or heights. Then run the phone check and a Slow 4G trace at 375 x 812px. Confirm all five data-testid values are on the page, with 22 size-button and 4 size-button-sold-out, and that size-grid moved 0px.
+
+## 7. Speed budget prompt
+
+> I couldn't find speed-budget.json anywhere in the repo, so there are no three budget numbers that your trace and fixes get checked against. That matters because without a written budget there's no clear line that says the page passed or failed.
+>
+> Solution
+> Add a speed-budget.json at the root of the repo with the three values you picked, such as a max CLS, a max LCP in ms, and a max size grid movement in px.
+>
+> Next steps
+> I would look at docs/trace-findings.md and ask which three numbers would tell me straight away whether the page is still good on Slow 4G. Then I'd put those three numbers in speed-budget.json, for example CLS 0.05, LCP 2500 and size grid 0px, and add a line to the trace prompt asking Claude Code to compare the results to that file.
+
+Decision: speed-budget.json uses the three keys the Web Platform Slow 4G mobile check profile requires: `performance_score_min` 90, `size_grid_shift_px_max` 0 and `size_button_min_px` 46. CLS 0.05 and LCP 2500ms stay enforced in `lighthouserc.mjs`.
+
+## Reusable trace prompt
+
+The trace prompt from section 4, with the budget comparison line added. Use this one for future traces.
+
+> Use Chrome DevTools MCP to record a performance trace of the page we have built.
+>
+> Before recording, set:
+> - Viewport: 375 x 812 CSS px, 3x pixel density, mobile and touch on
+> - Network: Slow 4G (150 ms round trip, 1638.4 Kbps)
+> - CPU: 4x slowdown
+> - Cache: off
+>
+> Start the trace, reload the page, and record until it has fully loaded, including the main photo. Don't scroll or tap while recording. Don't use a desktop or unthrottled trace.
+>
+> Then report:
+> 1. The settings actually used, so I can confirm they match.
+> 2. LCP: the time, and which element it was. I expect the photo inside [data-testid="main-photo"].
+> 3. CLS: the score, and every layout shift with its time, the element that moved and the cause.
+> 4. How many px the top of [data-testid="size-grid"] moved from first paint to fully loaded. It must be 0. Measure this on the page as well, not only from the CLS score.
+> 5. Whether the price or its font arrived late.
+> 6. The biggest cause of slow loading.
+> 7. Compare the results to speed-budget.json at the repo root and give PASS or FAIL for each of its three keys: performance_score_min (from a Lighthouse run with the same settings), size_grid_shift_px_max and size_button_min_px (the smaller side of every [data-testid="size-button"] and [data-testid="size-button-sold-out"]).
+>
+> Save the trace file and a screenshot of the loaded page, and tell me where they are

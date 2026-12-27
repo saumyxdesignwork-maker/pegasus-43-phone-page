@@ -38,6 +38,10 @@ To open it on your phone, connect the phone to the same Wi-Fi and visit the "Net
 
 GitHub Actions (`.github/workflows/checks.yml`) runs lint, build, Lighthouse CI and the phone check on every pull request and every push to `main`.
 
+## Speed budget
+
+[`speed-budget.json`](speed-budget.json) holds the three pass/fail limits for the page on Slow 4G: a Lighthouse performance score of at least 90, 0px of size grid movement, and size buttons at least 46px on their smaller side. Lighthouse CI and the phone check read their limits from this file, so changing a number changes what fails.
+
 ## Performance trace
 
 The Slow 4G phone trace (375 × 812, 3x density, 4x CPU slowdown) and its findings are in [docs/trace-findings.md](docs/trace-findings.md). The trace files are in `docs/perf/`, and the scripts that produced them are in `tests/perf/`. The prompts used to build the page are in [docs/prompt-notes.md](docs/prompt-notes.md).

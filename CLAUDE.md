@@ -10,11 +10,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run build`, then `npm start`: production build and server. Run `build` before `tsc`, because the `LayoutProps` types are generated during the build.
 - `npm run lint`: ESLint
 - `npm run test:phone [-- <url>]`: Playwright phone checks against a running server (default http://localhost:3000). Set `PW_CHANNEL=chrome` to use the installed Chrome. There is no single-test filter: the script runs every check in order.
-- `npm run lighthouse`: Lighthouse CI using `lighthouserc.json` (375 × 667 mobile). Locally, add `--upload.target=filesystem --upload.outputDir=<dir>` to keep reports off public storage.
+- `npm run lighthouse`: Lighthouse CI using `lighthouserc.mjs` (375 × 812 at 3x, simulated Slow 4G, 4x CPU). Locally, add `--upload.target=filesystem --upload.outputDir=<dir>` to keep reports off public storage.
 
 CI (`.github/workflows/checks.yml`) runs lint, build, Lighthouse CI and the phone check on every PR and every push to `main`.
 
 `tests/phone-check.mjs` hardcodes expected values: the four sold-out SKUs and the grid's page position `16,481,343x532`. If you change the stock JSON or any block height above the grid, update those expectations too. Two more test details: Playwright refuses to tap a label whose radio is disabled, so sold-out taps use `{ force: true }`. A size under the fixed Add to Bag bar must be scrolled to the center before tapping, or the tap lands on the bar.
+
+`speed-budget.json` holds the pass/fail limits: `performance_score_min`, `size_grid_shift_px_max` and `size_button_min_px`. `lighthouserc.mjs`, `tests/phone-check.mjs` and `tests/perf/trace.mjs` read it. Keep exactly these three keys: the Web Platform Slow 4G mobile check profile fails the file on missing or extra keys, or on values looser than 90 / 0 / 44. `lighthouserc.mjs` uses that profile's settings: 375 × 812 at 3x, simulated Slow 4G, 4x CPU.
 
 `tests/perf/trace.mjs` and `tests/perf/photo-box.mjs` record the Slow 4G trace and the main-photo box runs (usage is in each file's header). Their saved output and findings are in `docs/perf/` and `docs/trace-findings.md`.
 

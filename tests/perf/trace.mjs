@@ -181,6 +181,10 @@ const CATEGORIES = [
         ]),
       ),
       soldOutLabels: [...document.querySelectorAll('[data-testid="size-button-sold-out"]')].map((l) => l.innerText.replace(/\n/g, " / ").replace(" / , unavailable", "")),
+      sizeButtonSides: [...document.querySelectorAll('[data-testid="size-button"], [data-testid="size-button-sold-out"]')].map((e) => {
+        const r = e.getBoundingClientRect();
+        return Math.min(r.width, r.height);
+      }),
       priceEl: (() => { const p = document.querySelector('[data-testid="price"]'); const r = p.getBoundingClientRect(); return { text: p.textContent, font: getComputedStyle(p).fontFamily, top: r.top, height: r.height }; })(),
     };
   });
@@ -193,4 +197,21 @@ const CATEGORIES = [
     JSON.stringify({ settings: SETTINGS, seenByPage: seen, loadedMs, ...m }, null, 2),
   );
   console.log(JSON.stringify({ seen, loadedMs, ...m }, null, 2));
+
+  // Compare with speed-budget.json at the repo root.
+  const budget = JSON.parse(fs.readFileSync(new URL("../../speed-budget.json", import.meta.url), "utf8"));
+  const tops = m.grid.map((g) => g.top);
+  const gridShift = tops.length ? Math.max(...tops) - Math.min(...tops) : NaN;
+  const minSide = Math.min(...m.sizeButtonSides);
+  const rows = [
+    ["size_grid_shift_px_max", `<= ${budget.size_grid_shift_px_max}px`, `${gridShift}px`, gridShift <= budget.size_grid_shift_px_max],
+    ["size_button_min_px", `>= ${budget.size_button_min_px}px`, `${minSide}px (${m.sizeButtonSides.length} buttons)`, minSide >= budget.size_button_min_px],
+  ];
+  console.log("\nspeed-budget.json comparison");
+  for (const [key, limit, value, ok] of rows) console.log(`${ok ? "PASS" : "FAIL"}  ${key}: ${value} (budget ${limit})`);
+  console.log(`n/a   performance_score_min: ${budget.performance_score_min} is a Lighthouse score; check it with npm run lighthouse`);
+  fs.writeFileSync(
+    path.join(outDir, "budget-comparison.json"),
+    JSON.stringify({ budget, results: rows.map(([key, limit, value, ok]) => ({ key, limit, value, pass: ok })) }, null, 2),
+  );
 })();

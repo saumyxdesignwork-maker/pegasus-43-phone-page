@@ -2,6 +2,18 @@
 
 On the live page under Slow 4G phone settings, the size grid moved 0px from first paint to fully loaded, and CLS was 0. Recorded on 27 Dec 2026 against https://pegasus-43-phone-page.vercel.app.
 
+## Speed budget
+
+The page passes all three limits in [`speed-budget.json`](../speed-budget.json). These are the pass/fail lines for the page on Slow 4G.
+
+| Budget key | Limit | Result | How it's checked |
+| --- | --- | --- | --- |
+| `performance_score_min` | 90 or higher | **100** in 3 of 3 Lighthouse runs (375 × 812 at 3x, simulated Slow 4G, 4x CPU) | Lighthouse CI (`lighthouserc.mjs` reads the limit) on every push |
+| `size_grid_shift_px_max` | 0px or less | **0px** | `tests/phone-check.mjs` and `tests/perf/trace.mjs` |
+| `size_button_min_px` | 46px or more | **52px**, the smallest side of all 26 size buttons | `tests/phone-check.mjs` and `tests/perf/trace.mjs` |
+
+The keys and minimum values follow the Web Platform Slow 4G mobile check profile, which requires exactly these three keys. `size_button_min_px` is set to 46, stricter than the profile's 44, to match the page's 46px tap rule. CLS < 0.05 and LCP < 2500ms are still enforced separately by Lighthouse CI. In the same Lighthouse runs, CLS was 0 and LCP was about 0.9s.
+
 ## Settings
 
 | Setting | Value |
@@ -49,6 +61,7 @@ All in [`docs/perf/`](perf/):
 - [`pegasus-43-slow4g-trace.json`](perf/pegasus-43-slow4g-trace.json): the trace. To view it, open Chrome DevTools, go to Performance and use "Load profile".
 - [`pegasus-43-loaded.png`](perf/pegasus-43-loaded.png): the loaded page at 375 × 812, 3x
 - [`trace-measurements.json`](perf/trace-measurements.json): on-page measurements from the trace run
+- [`budget-comparison.json`](perf/budget-comparison.json): the trace run compared with `speed-budget.json`
 - [`photo-box-normal.png`](perf/photo-box-normal.png), [`photo-box-photo-blocked.png`](perf/photo-box-photo-blocked.png) and [`photo-box-measurements.json`](perf/photo-box-measurements.json): the two photo-box runs
 
 ## Re-running
@@ -57,8 +70,11 @@ All in [`docs/perf/`](perf/):
 # Trace and on-page measurements
 PW_CHANNEL=chrome node tests/perf/trace.mjs https://pegasus-43-phone-page.vercel.app perf-traces '[data-testid="size-grid"]' '[data-testid="main-photo"] img'
 
+# Lighthouse with the budget's performance floor (starts the app itself)
+npm run build && npm run lighthouse
+
 # Photo box, normal and photo blocked
 PW_CHANNEL=chrome node tests/perf/photo-box.mjs https://pegasus-43-phone-page.vercel.app perf-traces
 ```
 
-Leave out `PW_CHANNEL=chrome` to use Playwright's Chromium instead (`npx playwright install chromium` once). `perf-traces/` is ignored by git, so copy any results worth keeping into `docs/perf/`.
+Leave out `PW_CHANNEL=chrome` to use Playwright's Chromium instead (`npx playwright install chromium` once). The trace script ends with a pass/fail comparison against `speed-budget.json` and saves it as `budget-comparison.json`. `perf-traces/` is ignored by git, so copy any results worth keeping into `docs/perf/`.
