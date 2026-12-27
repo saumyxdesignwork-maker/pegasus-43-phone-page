@@ -92,7 +92,9 @@ export default function PurchasePanel({ sizes }: Props) {
         </p>
 
         {/* 9 rows x 52px + 8 gaps x 8px = 532px, reserved up front. */}
-        <div className="grid h-[532px] grid-cols-3 auto-rows-[52px] content-start gap-2">
+        <div
+          data-testid="size-grid"
+          className="grid h-[532px] grid-cols-3 auto-rows-[52px] content-start gap-2">
           {sizes.map((size) => (
             <SizeButton
               key={size.sku}

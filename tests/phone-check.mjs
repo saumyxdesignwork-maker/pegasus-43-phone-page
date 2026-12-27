@@ -39,7 +39,7 @@ async function newPage(browser, width, throttle) {
     window.__gridPositions = new Set();
     window.__barPositions = new Set();
     const tick = () => {
-      const g = document.querySelector("fieldset .grid");
+      const g = document.querySelector('[data-testid="size-grid"]');
       if (g) {
         const r = g.getBoundingClientRect();
         window.__gridPositions.add(

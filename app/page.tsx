@@ -36,6 +36,7 @@ export default function ProductPage() {
       <div className="relative h-[281px] w-full bg-[#F5F5F5]">
         <Image
           src="/pegasus-43.svg"
+          data-testid="main-photo"
           alt={`${product.name} in ${product.colorway}, side view illustration`}
           fill
           sizes="375px"
