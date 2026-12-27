@@ -16,6 +16,8 @@ CI (`.github/workflows/checks.yml`) runs lint, build, Lighthouse CI and the phon
 
 `tests/phone-check.mjs` hardcodes expected values: the four sold-out SKUs and the grid's page position `16,481,343x532`. If you change the stock JSON or any block height above the grid, update those expectations too. Two more test details: Playwright refuses to tap a label whose radio is disabled, so sold-out taps use `{ force: true }`. A size under the fixed Add to Bag bar must be scrolled to the center before tapping, or the tap lands on the bar.
 
+`tests/perf/trace.mjs` and `tests/perf/photo-box.mjs` record the Slow 4G trace and the main-photo box runs (usage is in each file's header). Their saved output and findings are in `docs/perf/` and `docs/trace-findings.md`.
+
 ## Deployment
 
 The Vercel project `pegasus-43-phone-page` is connected to the GitHub repo `saumyxdesignwork-maker/pegasus-43-phone-page`. A push to `main` deploys to https://pegasus-43-phone-page.vercel.app, which is public. Per-deployment and PR preview URLs sit behind Vercel Authentication, so they redirect to a login page.

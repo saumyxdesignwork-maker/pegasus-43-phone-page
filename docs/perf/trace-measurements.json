@@ -1,0 +1,153 @@
+{
+  "settings": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "deviceScaleFactor": 3,
+    "isMobile": true,
+    "hasTouch": true,
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36",
+    "network": {
+      "offline": false,
+      "latency": 150,
+      "downloadThroughput": 209715.2,
+      "uploadThroughput": 96000
+    },
+    "cpuThrottlingRate": 4,
+    "cacheDisabled": true
+  },
+  "seenByPage": {
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "devicePixelRatio": 3,
+    "maxTouchPoints": 1,
+    "pointerCoarse": true,
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36"
+  },
+  "loadedMs": 3318,
+  "lcp": [
+    {
+      "t": 480,
+      "size": 105375,
+      "el": "img src=/pegasus-43.svg  (matches photo selector)",
+      "url": "https://pegasus-43-phone-page.vercel.app/pegasus-43.svg"
+    }
+  ],
+  "shifts": [],
+  "grid": [
+    {
+      "t": 465.8999996185303,
+      "top": 481,
+      "height": 532
+    }
+  ],
+  "paints": [
+    {
+      "name": "first-paint",
+      "t": 480
+    },
+    {
+      "name": "first-contentful-paint",
+      "t": 480
+    }
+  ],
+  "price": {
+    "firstSeenAt": 465.8999996185303,
+    "text": "$140",
+    "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+  },
+  "fonts": [],
+  "nav": {
+    "ttfb": 151,
+    "htmlDone": 180,
+    "dcl": 476,
+    "load": 1130,
+    "htmlKb": 5.4
+  },
+  "res": [
+    {
+      "name": "/pegasus-43.svg",
+      "type": "link",
+      "start": 183,
+      "end": 344,
+      "kb": 0.5
+    },
+    {
+      "name": "/_next/static/immutable/chunks/0uxffyw7xuizo.css",
+      "type": "link",
+      "start": 189,
+      "end": 452,
+      "kb": 3.9
+    },
+    {
+      "name": "/_next/static/immutable/chunks/1tw9tebnw31os.js",
+      "type": "link",
+      "start": 189,
+      "end": 573,
+      "kb": 7.6
+    },
+    {
+      "name": "/_next/static/immutable/chunks/118c55-zhd0r5.js",
+      "type": "script",
+      "start": 190,
+      "end": 1103,
+      "kb": 71.9
+    },
+    {
+      "name": "/_next/static/immutable/chunks/0wcpcki6sw2b0.js",
+      "type": "script",
+      "start": 190,
+      "end": 989,
+      "kb": 49.2
+    },
+    {
+      "name": "/_next/static/immutable/chunks/33bg37e2fthuf.js",
+      "type": "script",
+      "start": 190,
+      "end": 487,
+      "kb": 3.7
+    },
+    {
+      "name": "/_next/static/immutable/chunks/turbopack-19dr8k-3m82lf.js",
+      "type": "script",
+      "start": 190,
+      "end": 516,
+      "kb": 4.3
+    },
+    {
+      "name": "/_next/static/immutable/chunks/10yp-752b7ypt.js",
+      "type": "script",
+      "start": 190,
+      "end": 587,
+      "kb": 8.3
+    },
+    {
+      "name": "/favicon.ico?favicon.38folom4sz_yx.ico",
+      "type": "other",
+      "start": 1139,
+      "end": 1310,
+      "kb": 2.7
+    }
+  ],
+  "webFonts": [],
+  "testIds": {
+    "main-photo": 1,
+    "price": 1,
+    "size-grid": 1,
+    "size-button": 22,
+    "size-button-sold-out": 4
+  },
+  "soldOutLabels": [
+    "M 3.5 / W 5",
+    "M 10 / W 11.5",
+    "M 15.5 / W 17",
+    "M 16 / W 17.5"
+  ],
+  "priceEl": {
+    "text": "$140",
+    "font": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "top": 68,
+    "height": 28
+  }
+}

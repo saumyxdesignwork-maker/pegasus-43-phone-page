@@ -1,0 +1,59 @@
+[
+  {
+    "name": "normal",
+    "photoRequestsBlocked": 0,
+    "box": [
+      {
+        "t": 955,
+        "v": "375 x 281 at top 132"
+      }
+    ],
+    "grid": [
+      {
+        "t": 955,
+        "v": 481
+      }
+    ],
+    "paint": 1012,
+    "shifts": [],
+    "frames": 165,
+    "finalPhoto": {
+      "loaded": true,
+      "fit": "contain",
+      "loading": "eager",
+      "fetchPriority": "high"
+    },
+    "fallbackText": "",
+    "boxCss": {
+      "aspectRatio": "375 / 281",
+      "background": "rgb(245, 245, 245)",
+      "width": "375px"
+    }
+  },
+  {
+    "name": "photo-blocked",
+    "photoRequestsBlocked": 2,
+    "box": [
+      {
+        "t": 525,
+        "v": "375 x 281 at top 132"
+      }
+    ],
+    "grid": [
+      {
+        "t": 525,
+        "v": 481
+      }
+    ],
+    "paint": 556,
+    "shifts": [],
+    "frames": 173,
+    "finalPhoto": null,
+    "fallbackText": "Photo unavailable",
+    "boxCss": {
+      "aspectRatio": "375 / 281",
+      "background": "rgb(245, 245, 245)",
+      "width": "375px"
+    }
+  }
+]

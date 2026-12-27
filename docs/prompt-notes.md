@@ -72,3 +72,50 @@ Used to turn the plan and the stock list into this page.
 > - Pass: the size grid moves 0px while loading on 3G, and CLS is under 0.05.
 >
 > When you're done, give me preview link to the working Pegasus 43 page that I can open in my phone's browser without logging in, plus the GitHub repo on which you will be saving the code and the changes
+
+## 4. Performance trace prompt
+
+Used to record the Slow 4G trace. Results are in [trace-findings.md](trace-findings.md).
+
+> Use Chrome DevTools MCP to record a performance trace of the page we have built.
+>
+> Before recording, set:
+> - Viewport: 375 x 812 CSS px, 3x pixel density, mobile and touch on
+> - Network: Slow 4G (150 ms round trip, 1638.4 Kbps)
+> - CPU: 4x slowdown
+> - Cache: off
+>
+> Start the trace, reload the page, and record until it has fully loaded, including the main photo. Don't scroll or tap while recording. Don't use a desktop or unthrottled trace.
+>
+> Then report:
+> 1. The settings actually used, so I can confirm they match.
+> 2. LCP: the time, and which element it was. I expect [data-testid="main-photo"].
+> 3. CLS: the score, and every layout shift with its time, the element that moved and the cause.
+> 4. How many px the top of [data-testid="size-grid"] moved from first paint to fully loaded. It must be 0. Measure this on the page as well, not only from the CLS score.
+> 5. Whether the price or its font arrived late.
+> 6. The biggest cause of slow loading.
+>
+> Save the trace file and a screenshot of the loaded page, and tell me where they are
+
+## 5. Main photo box prompt
+
+> Take the main product photo hold its space before it loads.
+> - Wrap it in a container with data-testid="main-photo" that is full width with aspect-ratio 375 / 281. That is 375 x 281px on a 375px phone, and it scales down at 320px.
+> - Put the container and its size in the server-rendered HTML and CSS, not in JavaScript.
+> - Give the container a plain light grey background as the placeholder.
+> - Use the Next.js Image component with "fill", sizes="100vw" and object-fit: contain, so the photo fits the box without cropping the shoe or changing the box's size.
+> - Load it early with high priority. Don't lazy-load it.
+> - If the photo fails, show the fallback inside the same box.
+>
+> Test it twice at 375 x 812px on Slow 4G: once normally, and once with the photo blocked. In both runs the main-photo box must stay the same height from first paint, and [data-testid="size-grid"] must move 0px. Show me both measurements.
+
+## 6. Price and size-button test IDs prompt
+
+> In app/page.tsx, add data-testid="price" to the <p> that shows formatPrice(product.price).
+> Keep these as they are, because they stop the price and font from moving the size grid:
+> - The price stays server-rendered from lib/stock.ts. Don't fetch it in the browser or show it after a loading state.
+> - The name and price section stays h-[76px], its row stays h-7, and the price keeps leading-7 and shrink-0.
+> - The system font stack in app/globals.css stays. Don't add a web font.
+> - In app/components/PurchasePanel.tsx, add a data-testid to each size's <label>: "size-button-sold-out" when stock_status is "sold_out", otherwise "size-button".
+>
+> Don't change any styles or heights. Then run the phone check and a Slow 4G trace at 375 x 812px. Confirm all five data-testid values are on the page, with 22 size-button and 4 size-button-sold-out, and that size-grid moved 0px.
